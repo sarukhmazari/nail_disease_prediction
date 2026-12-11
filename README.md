@@ -1,28 +1,23 @@
 # Nail Disease Prediction
 
-Machine Learning classification project comparing **K-Nearest Neighbors (KNN)** and **XGBoost** on nail disease images across three classes: `healthy`, `onychomycosis`, and `psoriasis`.
+Automated classification of nail conditions (**Healthy**, **Onychomycosis**, and **Psoriasis**) using image feature extraction and supervised machine learning models (**KNN** and **XGBoost**).
 
-## Dataset & Preprocessing
+## Dataset Overview
 
-- **Source:** Kaggle (`josephrasanjana/nail-disease-image-classification-dataset`)
-- **Total unique images used (after MD5 deduplication):** `1,459`
-  - `healthy`: `310`
-  - `onychomycosis`: `716`
-  - `psoriasis`: `433`
-- **Train / Test Split:** `80%` train (`1,167` samples) / `20%` test (`292` samples), stratified (`random_state=42`)
-- **Feature Extraction (`2,276` features):**
-  - **HOG (Histogram of Oriented Gradients)** on grayscale images (`orientations=9`, `pixels_per_cell=(8, 8)`, `cells_per_block=(2, 2)`)
-  - **3D RGB Color Histogram** (`8x8x8` bins, normalized and flattened)
+- **Source:** Nail Disease Image Classification Dataset (Kaggle)
+- **Total Unique Images:** 1,459 (after removing exact duplicates)
+  - **Healthy:** 310 images
+  - **Onychomycosis:** 716 images
+  - **Psoriasis:** 433 images
+- **Train / Test Split:** 80% Training (1,167) / 20% Testing (292)
 
-### Sample Dataset Images
+### Sample Classes
 
-![Sample Nail Disease Images](WhatsApp%20Image%202026-12-09%20at%209.37.14%20AM.jpeg)
+![Sample Nail Disease Classes](images/sample_classes.jpeg)
 
-## Experiments & Results
+## Model Performance
 
-Both models were tuned using `ParameterSampler` over `50` random hyperparameter executions with 5-fold cross-validation (`cv=5`).
-
-### Test Set Performance
+Both models were evaluated across 50 hyperparameter configurations using 5-fold cross-validation, then tested on the held-out test set.
 
 | Metric    | KNN    | XGBoost |
 |-----------|--------|---------|
@@ -31,27 +26,23 @@ Both models were tuned using `ParameterSampler` over `50` random hyperparameter 
 | Recall    | 0.8839 | 0.9016  |
 | F1-score  | 0.8935 | 0.9034  |
 
-**Better performer on test accuracy:** `XGBoost`
+**Best Performing Model:** XGBoost (90.41% test accuracy)
 
 ### Test Performance Comparison
 
-![KNN vs XGBoost Test Performance](WhatsApp%20Image%202026-12-09%20at%209.38.37%20AM.jpeg)
+![KNN vs XGBoost Test Performance](images/test_performance_comparison.jpeg)
 
-### Cross-Validation Accuracy over 50 Executions
+### Cross-Validation Accuracy (50 Executions)
 
-![Accuracy over 50 Executions](WhatsApp%20Image%202026-12-09%20at%209.38.57%20AM.jpeg)
+![Cross-Validation Accuracy over 50 Executions](images/cv_accuracy_50_runs.jpeg)
 
 ### Confusion Matrices
 
-#### KNN Confusion Matrix
+| KNN Confusion Matrix | XGBoost Confusion Matrix |
+| :---: | :---: |
+| ![KNN Confusion Matrix](images/knn_confusion_matrix.jpeg) | ![XGBoost Confusion Matrix](images/xgboost_confusion_matrix.jpeg) |
 
-![KNN Confusion Matrix](WhatsApp%20Image%202026-12-09%20at%209.37.45%20AM.jpeg)
+## Repository Structure
 
-#### XGBoost Confusion Matrix
-
-![XGBoost Confusion Matrix](WhatsApp%20Image%202026-12-09%20at%209.39.20%20AM.jpeg)
-
-## Files
-
-- `Machine_Learning_Asssignment_3 (1).ipynb` — Full Jupyter notebook with data loading, feature extraction, hyperparameter search, evaluation, and plots.
-- `WhatsApp Image 2026-12-09 at *.jpeg` — Result and sample images from the notebook runs.
+- `nail_disease_prediction.ipynb` — Main project notebook
+- `images/` — Result visualizations and sample class previews
